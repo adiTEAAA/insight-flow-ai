@@ -1,0 +1,6 @@
+flask
+pandas
+google-generativeai
+matplotlib
+seaborn
+python-dotenv

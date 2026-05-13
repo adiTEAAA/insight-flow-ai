@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InsightFlow AI | Smart Data Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>Insight<span>Flow</span></h1>
+            </div>
+            
+            <div class="upload-section">
+                <h3>Datasets</h3>
+                <div class="drop-zone" id="drop-zone">
+                    <span class="drop-zone__prompt">Drop CSV file here or click to upload</span>
+                    <input type="file" name="file" id="file-input" class="drop-zone__input" accept=".csv">
+                </div>
+                <div id="file-info" class="file-info hidden">
+                    <p id="active-filename"></p>
+                </div>
+            </div>
+
+            <div class="history-section">
+                <h3>Recent Queries</h3>
+                <ul id="query-history">
+                    <!-- History items will appear here -->
+                </ul>
+            </div>
+
+            <div class="export-section" style="margin-top: auto; padding-top: 20px;">
+                <button id="export-btn" class="btn-primary" style="width: 100%; padding: 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; color: white; cursor: pointer; display: none;">Export Chat</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="status">
+                    <span class="dot"></span> AI Assistant Online
+                </div>
+            </header>
+
+            <section class="chat-container" id="chat-container">
+                <div class="welcome-message">
+                    <h2>Welcome to InsightFlow AI</h2>
+                    <p>Upload a dataset to start chatting with your data.</p>
+                </div>
+                <!-- Messages will appear here -->
+            </section>
+
+            <section class="input-area">
+                <div class="input-wrapper">
+                    <input type="text" id="user-input" placeholder="Ask a question about your data..." autocomplete="off">
+                    <button id="send-btn">
+                        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
